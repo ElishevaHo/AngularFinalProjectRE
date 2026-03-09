@@ -1,0 +1,90 @@
+<div class="update-trip-container">
+  <h2>עריכת טיול</h2>
+
+  @if (hasBookings) {
+    <div class="warning">
+      ⚠️ לא ניתן לערוך טיול שיש לו נרשמים
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onUpdate()">
+    
+    <div class="form-group">
+      <label>שם הטיול:</label>
+      <input type="text" formControlName="name" [readonly]="hasBookings">
+      @if (form.get('name')?.touched && form.get('name')?.invalid) {
+        <small class="error-msg">שם חייב להיות בין 3 ל-20 תווים</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>יעד:</label>
+      <input type="text" formControlName="destination" [readonly]="hasBookings">
+      @if (form.get('destination')?.touched && form.get('destination')?.invalid) {
+        <small class="error-msg">יעד חייב להיות בין 3 ל-20 תווים</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>תאריך התחלה:</label>
+      <input type="date" formControlName="startDate" [readonly]="hasBookings">
+      @if (form.get('startDate')?.touched && form.get('startDate')?.invalid) {
+        <small class="error-msg">תאריך התחלה לא תקין</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>תאריך סיום:</label>
+      <input type="date" formControlName="endDate" [readonly]="hasBookings">
+      @if (form.get('endDate')?.touched && form.get('endDate')?.invalid) {
+        <small class="error-msg">תאריך סיום לא תקין</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>מחיר:</label>
+      <input type="number" formControlName="price" [readonly]="hasBookings">
+      @if (form.get('price')?.touched && form.get('price')?.invalid) {
+        <small class="error-msg">מחיר חייב להיות חיובי</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>תיאור:</label>
+      <textarea formControlName="description" rows="4" [readonly]="hasBookings"></textarea>
+      @if (form.get('description')?.touched && form.get('description')?.invalid) {
+        <small class="error-msg">תיאור חייב להיות בין 20 ל-200 תווים</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>תמונה (URL):</label>
+      <input type="text" formControlName="image" [readonly]="hasBookings">
+      @if (form.get('image')?.touched && form.get('image')?.invalid) {
+        <small class="error-msg">חובה להוסיף כתובת תמונה</small>
+      }
+    </div>
+
+    @if (form.touched && form.errors) {
+      <div class="error-summary">
+        @if (form.errors['startDateInPast']) { <p>תאריך ההתחלה לא יכול להיות בעבר</p> }
+        @if (form.errors['endDateInPast']) { <p>תאריך הסיום לא יכול להיות בעבר</p> }
+        @if (form.errors['endDateBeforeStart']) { <p>תאריך הסיום חייב להיות אחרי תאריך ההתחלה</p> }
+        @if (form.errors['sameDate']) { <p>תאריך ההתחלה והסיום לא יכולים להיות זהים</p> }
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <div class="buttons">
+      <button 
+        type="submit" 
+        [disabled]="form.invalid || hasBookings">
+        עדכן טיול
+      </button>
+      <button type="button" (click)="onCancel()">ביטול</button>
+    </div>
+  </form>
+</div>

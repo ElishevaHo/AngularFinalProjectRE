@@ -1,0 +1,102 @@
+.split-screen {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  direction: rtl;
+}
+
+.info-side {
+  flex: 1.2;
+  background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+.info-side .content { position: relative; z-index: 2; text-align: center; }
+.info-side h1 { font-size: 3.5rem; margin-bottom: 10px; }
+
+/* הצד השמאלי עם הטופס */
+.form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 40px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 450px;
+}
+
+header h2 { color: #333; font-size: 2rem; margin-bottom: 10px; }
+header p { color: #888; margin-bottom: 30px; }
+
+.input-group { margin-bottom: 18px; }
+.input-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #444; }
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #f0f0f0;
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.register-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.register-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error-msg {
+  color: #e74c3c;
+  background: #fdf2f2;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  border-right: 4px solid #e74c3c;
+}
+
+.footer-links { margin-top: 25px; text-align: center; color: #666; }
+.footer-links a { color: #007bff; text-decoration: none; font-weight: bold; }
+
+@media (max-width: 900px) {
+  .info-side { display: none; }
+  .form-side { flex: 1; }
+}

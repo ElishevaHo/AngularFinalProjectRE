@@ -1,0 +1,132 @@
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  direction: rtl;
+}
+
+.trip-card {
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.05);
+}
+
+.card-link {
+  cursor: pointer;
+  text-decoration: none;
+  flex-grow: 1;
+}
+
+.image-wrapper {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.trip-card:hover .image-wrapper img {
+  transform: scale(1.08);
+}
+
+.price-chip {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #1e293b;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.destination {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.admin-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #f8fafc;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.edit-btn:hover:not(:disabled) {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.delete-btn:hover:not(:disabled) {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.lock-icon {
+  font-size: 0.8rem;
+  margin-right: auto;
+}
+
+.fab-add {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s;
+}
+
+.fab-add:hover {
+  transform: scale(1.1) rotate(90deg);
+}

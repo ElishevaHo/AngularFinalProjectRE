@@ -1,0 +1,25 @@
+<div class="home-wrapper">
+  <header class="main-header">
+    
+    <nav class="navigation">
+      <button routerLink="all-trips" routerLinkActive="active">כל הטיולים</button>
+
+      @if (!isAdmin) {
+        <button routerLink="my-trips" routerLinkActive="active">הטיולים שלי</button>
+      }
+   
+    </nav>
+
+    <div class="user-zone">
+      <div class="user-info">
+        מחובר כעת: <span>{{ userName }}</span>
+      </div>
+      <button (click)="onLogout()" class="logout-link">התנתקי</button>
+    </div>
+
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

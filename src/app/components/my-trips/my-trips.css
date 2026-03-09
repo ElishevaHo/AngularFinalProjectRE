@@ -1,0 +1,123 @@
+.my-trips-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+}
+
+header {
+  margin-bottom: 40px;
+  border-right: 5px solid #2563eb;
+  padding-right: 20px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #1e293b;
+  margin: 0;
+}
+
+header p {
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+/* גריד הטיולים */
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.trip-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.trip-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.trip-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card-content h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  color: #0f172a;
+}
+
+.destination {
+  color: #64748b;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* כפתורי פעולה */
+.card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.view-btn, .cancel-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.view-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.view-btn:hover {
+  background: #e2e8f0;
+}
+
+.cancel-btn {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.cancel-btn:hover {
+  background: #ffe4e6;
+}
+
+/* מצב ריק */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 24px;
+  border: 2px dashed #e2e8f0;
+}
+
+.go-btn {
+  background: #2563eb;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}

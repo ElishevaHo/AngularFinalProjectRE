@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>הוספת טיול חדש</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    
+    <div class="input-box">
+      <input type="text" formControlName="name" placeholder="שם הטיול">
+    </div>
+
+    <div class="input-box">
+      <input type="text" formControlName="destination" placeholder="יעד">
+    </div>
+    
+    <div class="date-row">
+      <div>
+        <label>תאריך התחלה:</label>
+        <input type="date" formControlName="startDate">
+      </div>
+      <div>
+        <label>תאריך סיום:</label>
+        <input type="date" formControlName="endDate">
+      </div>
+    </div>
+
+    @if (form.errors?.['startDateInPast'] && form.get('startDate')?.touched) {
+      <p class="error">תאריך ההתחלה עבר!</p>
+    }
+    
+    @if (form.errors?.['endDateBeforeStart'] && form.get('endDate')?.touched) {
+      <p class="error">תאריך הסיום חייב להיות אחרי ההתחלה!</p>
+    }
+
+    <div class="input-box">
+      <input type="number" formControlName="price" placeholder="מחיר">
+    </div>
+
+    <div class="input-box">
+      <textarea formControlName="description" placeholder="תיאור הטיול (לפחות 20 תווים)"></textarea>
+    </div>
+
+    <div class="input-box">
+      <input type="text" formControlName="image" placeholder="URL לתמונה">
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">שמור טיול</button>
+  </form>
+</div>

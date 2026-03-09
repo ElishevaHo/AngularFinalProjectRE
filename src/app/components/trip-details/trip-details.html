@@ -1,0 +1,93 @@
+<div class="details-screen">
+  <header class="top-bar">
+    <button class="btn-back-minimal" routerLink="/home/all-trips">
+        <span>←</span> חזרה לטיולים
+    </button>
+    <div class="trip-quick-info">
+      <span class="badge-price">${{ trip?.price }}</span>
+    </div>
+  </header>
+
+  @if (trip) {
+    <main class="main-layout">
+      
+      <section class="visual-side">
+        <img [src]="trip.image" [alt]="trip.name" class="hero-img">
+        <div class="img-overlay">
+          <h1>{{ trip.name }}</h1>
+          <p class="loc-tag">📍 {{ trip.destination }}</p>
+        </div>
+      </section>
+
+      <section class="info-side">
+        <div class="scroll-preventer">
+          
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">תאריכים</span>
+              <span class="val">{{ trip.startDate }} - {{ trip.endDate }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">נרשמו עד כה</span>
+              <span class="val">{{ totalParticipants }} משתתפים</span>
+            </div>
+          </div>
+
+          <div class="description-area">
+            <h3>סיפור הטיול</h3>
+            <p>{{ trip.description }}</p>
+          </div>
+
+          @if (!isAdmin) {
+            <div class="booking-card">
+              @if (fromMyTrips || isUserRegistered) {
+                <div class="status-box">
+                  <div class="check-icon">✓</div>
+                  <div>
+                    <h4>את רשומה לטיול!</h4>
+                    <p>{{ myBookingPeople }} מקומות שמורים לך</p>
+                  </div>
+                </div>
+                @if (!fromMyTrips) {
+                  <button class="btn-cancel-flat" (click)="onCancelBooking()">ביטול הרשמה</button>
+                }
+              } @else {
+                <div class="booking-action">
+                  <div class="input-wrapper">
+                    <label>מספר משתתפים</label>
+                    <input type="number" [(ngModel)]="numToBook" min="1" max="10">
+                  </div>
+                  <button class="btn-reserve" (click)="onRegister()">הזמיני מקום</button>
+                </div>
+              }
+            </div>
+          }@else {
+  <div class="admin-vibe-card">
+    <div class="admin-badge">מצב מנהל</div>
+
+    @if (totalParticipants > 0) {
+      <div class="vibe-content popular">
+        <span class="vibe-icon">🔥</span>
+        <div class="vibe-text">
+          <strong>הטיול הזה פופולרי!</strong>
+          <p>כבר {{ totalParticipants }} משתתפים הבטיחו את מקומם.</p>
+        </div>
+      </div>
+    } @else {
+      <div class="vibe-content quiet">
+        <span class="vibe-icon">⏳</span>
+        <div class="vibe-text">
+          <strong>עדיין אין נרשמים</strong>
+          <p> טרם נרשמו מטיילים לטיול  </p>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+        </div>
+      </section>
+
+    </main>
+  }
+</div>

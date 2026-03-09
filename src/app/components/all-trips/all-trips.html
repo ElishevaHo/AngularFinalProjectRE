@@ -1,0 +1,61 @@
+<div class="container">
+  <header class="page-header">
+    <div class="header-text">
+      <h1>הטיולים שלנו</h1>
+      <p>גלו את היעד הבא שלכם ב-2026</p>
+    </div>
+    @if (isAdmin) {
+      <button [routerLink]="['/home/add-trip']" class="fab-add" title="הוספת טיול חדש">
+        <span>+</span>
+      </button>
+    }
+  </header>
+
+  <div class="trips-grid">
+    @for (trip of trips; track trip.id) {
+      <div class="trip-card">
+        
+        <div class="card-link" [routerLink]="['/home/trip', trip.id]">
+          <div class="image-wrapper">
+            <img [src]="trip.image" [alt]="trip.name">
+            <div class="price-chip">${{ trip.price }}</div>
+          </div>
+          
+          <div class="card-content">
+            <h3>{{ trip.name }}</h3>
+            <p class="destination">📍 {{ trip.destination }}</p>
+          </div>
+        </div>
+
+        @if (isAdmin) {
+          <div class="admin-controls" [class.locked]="hasBookingsMap[trip.id.toString()]">
+            
+            <button 
+              class="icon-btn edit-btn" 
+              [routerLink]="['/home/update-trip', trip.id]" 
+              [disabled]="hasBookingsMap[trip.id.toString()]"
+              title="עריכה">
+              <span class="material-icons">edit_note</span>
+            </button>
+
+            <button 
+              class="icon-btn delete-btn" 
+              (click)="onDelete(trip.id)" 
+              [disabled]="hasBookingsMap[trip.id.toString()]"
+              title="מחיקה">
+              <span class="material-icons">delete_outline</span>
+            </button>
+
+            @if (hasBookingsMap[trip.id.toString()]) {
+              <span class="lock-icon" title="הטיול נעול - יש נרשמים">🔒</span>
+            }
+          </div>
+        }
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>עדיין אין טיולים במערכת...</p>
+      </div>
+    }
+  </div>
+</div>

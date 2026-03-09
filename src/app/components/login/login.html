@@ -1,0 +1,53 @@
+<div class="split-screen">
+  <div class="info-side">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Trip Planner</h1>
+      <p>התחברי והתחילי לתכנן את המסע הבא שלך</p>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div class="login-container">
+      <header>
+        <h2>ברוכה הבאה!</h2>
+        <p>הכניסי פרטים כדי להתחבר למערכת</p>
+      </header>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm.value)">
+        
+        <div class="input-group">
+          <label>שם משתמש</label>
+          <input 
+            type="text" 
+            name="username" 
+            ngModel 
+            placeholder="הכניסי שם משתמש" 
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>סיסמה</label>
+          <input 
+            type="password" 
+            name="password" 
+            ngModel 
+            placeholder="••••••••" 
+            required>
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-msg">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button type="submit" class="login-btn">התחברי כעת</button>
+        
+        <div class="footer-links">
+          <span>עדיין לא רשומה? <a routerLink="/register">צרי חשבון חדש</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

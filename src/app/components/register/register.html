@@ -1,0 +1,54 @@
+
+
+<div class="split-screen">
+  <div class="info-side">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>הצטרפי אלינו</h1>
+      <p>צרי חשבון והתחילי לתכנן את הרפתקאותייך</p>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div class="register-card">
+      <header>
+        <h2>הרשמה למערכת</h2>
+        <p>כמה פרטים קטנים ואנחנו יוצאים לדרך</p>
+      </header>
+
+      <form #regForm="ngForm" (ngSubmit)="onRegister(regForm.value)">
+        
+        <div class="input-group">
+          <label>שם משתמש</label>
+          <input type="text" name="username" ngModel required placeholder="בחרי שם משתמש">
+        </div>
+
+
+
+        <div class="input-group">
+          <label>סיסמה</label>
+          <input type="password" name="password" ngModel required placeholder="••••••••">
+        </div>
+
+        <div class="input-group">
+          <label>אימות סיסמה</label>
+          <input type="password" name="verifyPassword" ngModel required placeholder="הקלידי שוב את הסיסמה">
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-msg">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button type="submit" class="register-btn" [disabled]="!regForm.valid">
+          צור חשבון חדש
+        </button>
+        
+        <div class="footer-links">
+          <span>כבר רשומה? <a routerLink="/login">להתחברות למערכת</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

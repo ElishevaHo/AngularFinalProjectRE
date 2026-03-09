@@ -1,0 +1,39 @@
+<div class="my-trips-container">
+  <header>
+    <h1>הטיולים שלי</h1>
+    <p>כאן מופיעים כל הטיולים אליהם נרשמת</p>
+  </header>
+
+  @if (isLoading) {
+    <div class="loader">טוען טיולים...</div>
+  } @else {
+    <div class="trips-grid">
+      
+      @for (trip of bookedTrips; track trip.id) {
+        <div class="trip-card">
+          <img [src]="trip.image" [alt]="trip.name" class="trip-img">
+          
+          <div class="card-content">
+            <h3>{{ trip.name }}</h3>
+            <p class="destination">📍 {{ trip.destination }}</p>
+            
+            <div class="card-actions">
+              <button [routerLink]="['/home/trip', trip.id]" [queryParams]="{from: 'my-trips'}" class="view-btn">
+                צפייה בפרטים
+              </button>
+              <button (click)="onCancelBooking(trip.id)" class="cancel-btn">
+                ביטול הרשמה
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <p>עדיין לא נרשמת לאף טיול.</p>
+          <button routerLink="/home/all-trips" class="go-btn">דפדף בטיולים זמינים</button>
+        </div>
+      }
+
+    </div>
+  }
+</div>
