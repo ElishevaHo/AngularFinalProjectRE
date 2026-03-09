@@ -22,7 +22,6 @@ header p {
   font-size: 1.1rem;
 }
 
-/* גריד הטיולים */
 .trips-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -67,7 +66,6 @@ header p {
   gap: 5px;
 }
 
-/* כפתורי פעולה */
 .card-actions {
   display: flex;
   gap: 12px;
@@ -101,7 +99,6 @@ header p {
   background: #ffe4e6;
 }
 
-/* מצב ריק */
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
